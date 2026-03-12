@@ -1,0 +1,118 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متتبع أعمال ليلة القدر</title>
+
+<style>
+body{
+font-family: Arial;
+background:#0b0b14;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.card{
+background:#151528;
+border-radius:15px;
+padding:20px;
+margin:20px auto;
+max-width:500px;
+box-shadow:0 0 15px rgba(150,0,255,0.3);
+}
+
+h1{
+color:#b98cff;
+}
+
+.counter{
+font-size:40px;
+margin:10px;
+color:#e2ccff;
+}
+
+button{
+background:#7a3cff;
+border:none;
+padding:10px 18px;
+margin:5px;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#9a64ff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌙 متتبع أعمال ليلة القدر</h1>
+
+<div class="card">
+<h2>ركعات الصلاة (50)</h2>
+<div class="counter" id="rakaa">0</div>
+<button onclick="add('rakaa',50)">ركعة</button>
+<button onclick="reset('rakaa')">تصفير</button>
+</div>
+
+<div class="card">
+<h2>الجوشن الكبير</h2>
+<div class="counter" id="kabir">0</div>
+<button onclick="add('kabir',1)">انتهيت</button>
+<button onclick="reset('kabir')">تصفير</button>
+</div>
+
+<div class="card">
+<h2>الجوشن الصغير</h2>
+<div class="counter" id="saghir">0</div>
+<button onclick="add('saghir',1)">انتهيت</button>
+<button onclick="reset('saghir')">تصفير</button>
+</div>
+
+<div class="card">
+<h2>سورة الكوثر (100)</h2>
+<div class="counter" id="kawthar">0</div>
+<button onclick="add('kawthar',100)">قرأت مرة</button>
+<button onclick="reset('kawthar')">تصفير</button>
+</div>
+
+<div class="card">
+<h2>سورة الإخلاص (100)</h2>
+<div class="counter" id="ikhlas">0</div>
+<button onclick="add('ikhlas',100)">قرأت مرة</button>
+<button onclick="reset('ikhlas')">تصفير</button>
+</div>
+
+<script>
+
+function add(id,max){
+let el=document.getElementById(id);
+let value=parseInt(el.innerText);
+
+if(value<max){
+value++;
+el.innerText=value;
+}
+
+if(value==max){
+alert("أحسنت! انتهيت من هذا العمل ✔");
+}
+
+}
+
+function reset(id){
+document.getElementById(id).innerText=0;
+}
+
+</script>
+
+</body>
+</html>
+```
